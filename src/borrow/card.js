@@ -34,13 +34,13 @@ export class BorrowCard extends HTMLElement {
     this.attachShadow({ mode: "open" });
     this._uid = `br${++uidSeq}`;
     this._content = null;
+    this._hassSig = null;
     this._filter = "all";
     this._returnedIds = new Set();
     this._openFolds = new Set();
     this.open = false;
     this._onOutside = (ev) => {
-      if ((this.open || this._openFolds.size) && !ev.composedPath().includes(this)) {
-        this.open = false;
+      if (this._openFolds.size && !ev.composedPath().includes(this)) {
         this._openFolds.clear();
         this._render();
       }
@@ -56,6 +56,10 @@ export class BorrowCard extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
+    if (!this._config) return;
+    const sig = [hass?.language, Boolean(hass?.themes?.darkMode)];
+    if (this._hassSig && sig.every((v, i) => v === this._hassSig[i])) return;
+    this._hassSig = sig;
     this._render();
   }
 
