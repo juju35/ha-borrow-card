@@ -1,0 +1,9 @@
+import "./card-picker.js";
+import "./borrow/i18n/strings.js";
+import "./borrow/model.js";
+import "./borrow/styles.js";
+import "./borrow/scene.js";
+import "./borrow/card.js";
+import "./borrow/mini.js";
+import "./borrow/editor.js";
+import "./borrow/register.js";
