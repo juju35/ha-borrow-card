@@ -27,4 +27,5 @@ export default {
   theme_auto: "Automatisk (følger temaet)",
   theme_day: "Dag",
   theme_night: "Nat",
+  ed_todo_entity: "Opgaveliste",
 };

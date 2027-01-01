@@ -1,5 +1,7 @@
 import "./card-picker.js";
 import "./borrow/i18n/strings.js";
+import "./borrow/base.js";
+import "./borrow/done.js";
 import "./borrow/model.js";
 import "./borrow/styles.js";
 import "./borrow/scene.js";

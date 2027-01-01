@@ -27,4 +27,5 @@ export default {
   theme_auto: "Automatikus (követi a témát)",
   theme_day: "Nappal",
   theme_night: "Éjszaka",
+  ed_todo_entity: "Teendőlista",
 };

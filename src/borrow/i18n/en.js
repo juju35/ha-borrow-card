@@ -27,4 +27,5 @@ export default {
   theme_auto: "Automatic (follows the theme)",
   theme_day: "Day",
   theme_night: "Night",
+  ed_todo_entity: "To-do list",
 };

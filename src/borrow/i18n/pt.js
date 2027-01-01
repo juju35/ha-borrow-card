@@ -27,4 +27,5 @@ export default {
   theme_auto: "Automático (segue o tema)",
   theme_day: "Dia",
   theme_night: "Noite",
+  ed_todo_entity: "Lista de tarefas",
 };

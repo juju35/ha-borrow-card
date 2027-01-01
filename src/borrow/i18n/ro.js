@@ -12,7 +12,7 @@ export default {
   status_overdue: "Întârziat",
   status_clear: "La zi",
   item_one: "{count} obiect activ",
-  item_other: "{count} obiecte active",
+  item_other: "{count} obiecte active|{count} de obiecte active",
   zoom_in: "Afișează cardul complet",
   zoom_out: "Înapoi la vizualizarea compactă",
   ed_title: "Titlu",
@@ -27,4 +27,5 @@ export default {
   theme_auto: "Automat (urmează tema)",
   theme_day: "Zi",
   theme_night: "Noapte",
+  ed_todo_entity: "Listă de sarcini",
 };

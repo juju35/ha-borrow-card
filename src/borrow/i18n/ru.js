@@ -12,7 +12,7 @@ export default {
   status_overdue: "Просрочено",
   status_clear: "Чисто",
   item_one: "{count} активная вещь",
-  item_other: "{count} активных вещей",
+  item_other: "{count} активные вещи|{count} активных вещей",
   zoom_in: "Показать полную карточку",
   zoom_out: "Вернуться к компактному виду",
   ed_title: "Заголовок",
@@ -27,4 +27,5 @@ export default {
   theme_auto: "Автоматически (следует теме)",
   theme_day: "День",
   theme_night: "Ночь",
+  ed_todo_entity: "Список дел",
 };

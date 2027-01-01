@@ -12,7 +12,7 @@ export default {
   status_overdue: "Касни",
   status_clear: "Уредно",
   item_one: "{count} активан предмет",
-  item_other: "{count} активних предмета",
+  item_other: "{count} активна предмета|{count} активних предмета",
   zoom_in: "Прикажи целу картицу",
   zoom_out: "Назад на сажети приказ",
   ed_title: "Наслов",
@@ -27,4 +27,5 @@ export default {
   theme_auto: "Аутоматски (прати тему)",
   theme_day: "Дан",
   theme_night: "Ноћ",
+  ed_todo_entity: "Листа обавеза",
 };

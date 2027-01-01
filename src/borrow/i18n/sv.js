@@ -27,4 +27,5 @@ export default {
   theme_auto: "Automatisk (följer temat)",
   theme_day: "Dag",
   theme_night: "Natt",
+  ed_todo_entity: "Att göra-lista",
 };

@@ -33,7 +33,7 @@ ha-card { display: block; overflow: hidden; position: relative; container: brcar
 }
 .banner.plain { height: auto; padding: 12px; }
 .banner.plain .scrim { display: none; }
-.head { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 62%; padding-bottom: 6px; }
+.head { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 70%; padding-bottom: 6px; }
 .banner.plain .head { max-width: 100%; padding-bottom: 0; flex: 1; }
 .badge {
   width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
@@ -83,6 +83,11 @@ ha-card { display: block; overflow: hidden; position: relative; container: brcar
   color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 15%, transparent);
 }
 .tile-main { flex: 1; min-width: 0; }
+.cols .tile { flex-wrap: wrap; }
+.cols .tile-main { flex-basis: calc(100% - 44px); }
+.cols .tile-top { flex-wrap: wrap; gap: 2px 6px; }
+.cols .tile-name { white-space: normal; overflow-wrap: anywhere; flex-basis: 100%; }
+.cols .tile > button { margin-left: 44px; }
 .tile-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .tile-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }

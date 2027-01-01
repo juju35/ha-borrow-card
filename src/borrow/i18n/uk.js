@@ -12,7 +12,7 @@ export default {
   status_overdue: "Прострочено",
   status_clear: "Чисто",
   item_one: "{count} активна річ",
-  item_other: "{count} активних речей",
+  item_other: "{count} активні речі|{count} активних речей",
   zoom_in: "Показати повну картку",
   zoom_out: "Повернутися до компактного вигляду",
   ed_title: "Заголовок",
@@ -27,4 +27,5 @@ export default {
   theme_auto: "Автоматично (за темою)",
   theme_day: "День",
   theme_night: "Ніч",
+  ed_todo_entity: "Список справ",
 };

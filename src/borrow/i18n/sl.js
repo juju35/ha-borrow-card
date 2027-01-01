@@ -12,7 +12,7 @@ export default {
   status_overdue: "Zamuda",
   status_clear: "Urejeno",
   item_one: "{count} aktiven predmet",
-  item_other: "{count} aktivnih predmetov",
+  item_other: "{count} aktivna predmeta|{count} aktivni predmeti|{count} aktivnih predmetov",
   zoom_in: "Prikaži celotno kartico",
   zoom_out: "Nazaj na kompaktni pogled",
   ed_title: "Naslov",
@@ -27,4 +27,5 @@ export default {
   theme_auto: "Samodejno (sledi temi)",
   theme_day: "Dan",
   theme_night: "Noč",
+  ed_todo_entity: "Seznam opravil",
 };

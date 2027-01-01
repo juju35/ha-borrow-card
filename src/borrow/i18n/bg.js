@@ -27,4 +27,5 @@ export default {
   theme_auto: "Автоматично (следва темата)",
   theme_day: "Ден",
   theme_night: "Нощ",
+  ed_todo_entity: "Списък със задачи",
 };

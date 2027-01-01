@@ -12,7 +12,7 @@ export default {
   status_overdue: "Po termíne",
   status_clear: "V poriadku",
   item_one: "{count} aktívna vec",
-  item_other: "{count} aktívnych vecí",
+  item_other: "{count} aktívne veci|{count} aktívnych vecí",
   zoom_in: "Zobraziť celú kartu",
   zoom_out: "Späť na kompaktné zobrazenie",
   ed_title: "Názov",
@@ -27,4 +27,5 @@ export default {
   theme_auto: "Automaticky (podľa témy)",
   theme_day: "Deň",
   theme_night: "Noc",
+  ed_todo_entity: "Zoznam úloh",
 };

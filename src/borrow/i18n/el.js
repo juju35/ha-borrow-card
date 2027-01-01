@@ -27,4 +27,5 @@ export default {
   theme_auto: "Αυτόματα (ακολουθεί το θέμα)",
   theme_day: "Ημέρα",
   theme_night: "Νύχτα",
+  ed_todo_entity: "Λίστα εκκρεμοτήτων",
 };

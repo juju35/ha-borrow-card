@@ -12,7 +12,7 @@ export default {
   status_overdue: "Kavēts",
   status_clear: "Kārtībā",
   item_one: "{count} aktīva lieta",
-  item_other: "{count} aktīvas lietas",
+  item_other: "{count} aktīvu lietu|{count} aktīvas lietas",
   zoom_in: "Rādīt pilnu kartīti",
   zoom_out: "Atpakaļ uz kompakto skatu",
   ed_title: "Nosaukums",
@@ -27,4 +27,5 @@ export default {
   theme_auto: "Automātiski (seko tēmai)",
   theme_day: "Diena",
   theme_night: "Nakts",
+  ed_todo_entity: "Uzdevumu saraksts",
 };

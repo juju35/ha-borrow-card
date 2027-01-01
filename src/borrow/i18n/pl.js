@@ -12,7 +12,7 @@ export default {
   status_overdue: "Po terminie",
   status_clear: "Rozliczone",
   item_one: "{count} aktywny przedmiot",
-  item_other: "{count} aktywnych przedmiotów",
+  item_other: "{count} aktywne przedmioty|{count} aktywnych przedmiotów",
   zoom_in: "Pokaż pełną kartę",
   zoom_out: "Wróć do widoku kompaktowego",
   ed_title: "Tytuł",
@@ -27,4 +27,5 @@ export default {
   theme_auto: "Automatyczny (zgodny z motywem)",
   theme_day: "Dzień",
   theme_night: "Noc",
+  ed_todo_entity: "Lista zadań",
 };
