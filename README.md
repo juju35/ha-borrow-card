@@ -31,6 +31,7 @@ Lovelace card to track tools, books and items lent to or borrowed from neighbour
 - Visual editor for both cards
 - Light and dark themes
 - 22 languages, those of Home Assistant; English is used for the others
+- **A header that follows the loans**: the three most urgent ones wait by the front door, each with a label of the colour of its due date
 - No external dependency: the scenes and the icons are drawn in SVG
 
 ### Loans

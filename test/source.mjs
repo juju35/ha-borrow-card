@@ -20,6 +20,7 @@ export {
   loanSummary,
   normalizeConfig,
   borrowScene,
+  urgentTones,
   BR_CSS,
   STRINGS,
   BorrowCard,

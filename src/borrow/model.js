@@ -54,6 +54,14 @@ export function loanSummary(loans) {
   return { tone, statusKey, activeCount: active.length, overdueCount };
 }
 
+// The colours of the three most urgent loans, for the labels of the header.
+export const urgentTones = (loans) =>
+  loans
+    .filter((l) => !l.returned)
+    .sort((a, b) => (a.days ?? Number.POSITIVE_INFINITY) - (b.days ?? Number.POSITIVE_INFINITY) || 0)
+    .slice(0, 3)
+    .map((l) => l.tone);
+
 export function normalizeConfig(config = {}) {
   return {
     layout: LAYOUTS.has(config.layout) ? config.layout : "list",

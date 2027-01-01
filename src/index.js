@@ -4,6 +4,7 @@ import "./borrow/base.js";
 import "./borrow/done.js";
 import "./borrow/model.js";
 import "./borrow/styles.js";
+import "./borrow/scene-kit.js";
 import "./borrow/scene.js";
 import "./borrow/card.js";
 import "./borrow/mini.js";

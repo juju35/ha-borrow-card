@@ -8,3 +8,4 @@
 - **Overdue first in the header**: red when a loan is late, amber when one is due within 3 days.
 - **Returned in one tap**, kept in a to-do list of Home Assistant: every screen sees it, and it survives a restart.
 - **Visual editor** for both cards, light and dark themes, 22 languages.
+- **A header that follows the loans**: the three most urgent ones wait by the front door, each with a label of the colour of its due date.

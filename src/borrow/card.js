@@ -2,7 +2,7 @@ import { CardBase, esc } from "./base.js";
 import { DoneList } from "./done.js";
 import { BR_ICONS, borrowScene, svgPath, zoomButton } from "./scene.js";
 import { BR_CSS } from "./styles.js";
-import { loanSummary, normalizeConfig, normalizeLoans } from "./model.js";
+import { loanSummary, normalizeConfig, normalizeLoans, urgentTones } from "./model.js";
 
 export class BorrowCard extends CardBase {
   static prefix = "br";
@@ -128,7 +128,7 @@ export class BorrowCard extends CardBase {
     const pillTxt = this._t(summary.statusKey);
 
     const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${summary.tone}`;
-    const art = cfg.illustration ? `${borrowScene({ layout: cfg.layout, night, uid: this._uid })}<div class="scrim"></div>` : "";
+    const art = cfg.illustration ? `${borrowScene({ night, uid: this._uid, tags: urgentTones(loans) })}<div class="scrim"></div>` : "";
     const head = `<div class="head">
         <div class="badge">${svgPath(BR_ICONS.swap)}</div>
         <div class="titles">

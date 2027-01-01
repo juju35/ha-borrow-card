@@ -3,7 +3,7 @@ import { test } from "node:test";
 import * as csstree from "css-tree";
 import { mod } from "./source.mjs";
 
-const { BR_CSS, borrowScene } = mod;
+const { BR_CSS, borrowScene, urgentTones } = mod;
 
 test("all CSS rules parse cleanly with css-tree", () => {
   const errors = [];
@@ -35,17 +35,26 @@ test("charter: no filled buttons, 10 px tiles, 90 px banner, 40 px badge", () =>
   assert.ok(buttonTransparent && hoverTintOk && tileRadiusOk && bannerHeightOk && badgeSizeOk);
 });
 
-test("scenes render for all 3 layouts in day and night without round halos", () => {
-  for (const layout of ["list", "split", "calendar"]) {
-    for (const night of [false, true]) {
-      const svg = borrowScene({ layout, night, uid: "t1" });
-      assert.ok(svg.includes('viewBox="0 0 520 90"'));
-      assert.ok(!svg.includes("radialGradient"));
-    }
+test("the scene is drawn by day and by night, without round halos, and with ids of its own", () => {
+  for (const night of [false, true]) {
+    const state = { night, tags: ["alert", "amber", "teal"] };
+    const svg = borrowScene({ ...state, uid: "t1" });
+    assert.ok(svg.includes('viewBox="0 0 520 90"') && svg.includes('id="t1sky"'));
+    assert.ok(!svg.includes("radialGradient"));
+    assert.ok(!/undefined|NaN|@/.test(svg));
+    assert.ok(!borrowScene({ ...state, uid: "t2" }).includes('"t1'));
   }
+});
+
+test("the scene follows what the card knows", () => {
+  const scene = (tags) => borrowScene({ night: false, uid: "t1", tags });
+  assert.ok(scene(["alert"]).includes("#d23b2e") && !scene(["teal"]).includes("#d23b2e"));
+  assert.ok(scene([]).length < scene(["teal"]).length && scene(["teal"]).length < scene(["teal", "blue"]).length);
+  const loans = [{ tone: "teal", days: null }, { tone: "idle", days: -9, returned: true }, { tone: "amber", days: 2 }, { tone: "alert", days: -1 }, { tone: "blue", days: 20 }];
+  assert.deepEqual(urgentTones(loans), ["alert", "amber", "blue"]);
 });
 
 test("the ground bar keeps one plain colour: the veil behind the title stops above it", () => {
   const veil = mod.BR_CSS.match(/\.banner \.scrim \{([^}]*)\}/)[1];
-  assert.match(veil, /inset: 0 0 max\(8px, 1\.539cqw\)/);
+  assert.match(veil, /inset: 0 0 8px;/);
 });
