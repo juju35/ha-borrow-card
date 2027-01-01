@@ -21,7 +21,7 @@ export function borrowScene({ layout, night, uid }) {
   const wood = night ? "#4a3522" : "#b38352";
 
   if (layout === "split") {
-    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <rect width="520" height="82" fill="${wall}"/>
       <g transform="translate(334,20)">
         <rect x="0" y="14" width="52" height="40" rx="5" fill="#0d9488"/>
@@ -35,7 +35,7 @@ export function borrowScene({ layout, night, uid }) {
   }
 
   if (layout === "calendar") {
-    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <rect width="520" height="82" fill="${wall}"/>
       <g transform="translate(362,14)">
         <rect x="0" y="8" width="64" height="54" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
@@ -49,7 +49,7 @@ export function borrowScene({ layout, night, uid }) {
     </svg>`;
   }
 
-  return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  return `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     <defs>
       <pattern id="${id("wd")}" width="48" height="8" patternUnits="userSpaceOnUse">
         <rect width="48" height="8" fill="${wood}"/>
