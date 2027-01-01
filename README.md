@@ -42,7 +42,7 @@ Lovelace card to track tools, books and items lent to or borrowed from neighbour
 ### Loans Mini
 
 - The same header, alone, 90 px high
-- A detail button that unfolds the full card, and folds it back
+- A detail button that unfolds the full card, and folds it back, as does a click anywhere else
 
 ## Supported integrations
 
