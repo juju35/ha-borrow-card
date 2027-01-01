@@ -19,23 +19,41 @@ Lovelace card to track tools, books and items lent to or borrowed from neighbour
 
 [![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-borrow-card&category=plugin)
 
+| Card | Type | What it shows |
+|---|---|---|
+| Loans | `custom:borrow-card` | The illustrated header, then one of three layouts: `list`, `split`, `calendar` |
+| Loans Mini | `custom:borrow-mini-card` | The header alone; a button unfolds the full card |
+
 ## Features
 
-### List (`layout: list`)
-- Filter active items (`All`, `Lent`, `Borrowed`), mark items returned and unfold returned history.
+- **Overdue first in the header**: red when a loan is late, amber when one is due within 3 days
+- **Returned in one tap**, kept in a to-do list of Home Assistant: every screen sees it, and it survives a restart
+- Visual editor for both cards
+- Light and dark themes
+- 22 languages, those of Home Assistant; English is used for the others
+- No external dependency: the scenes and the icons are drawn in SVG
 
-### Lent vs Borrowed (`layout: split`)
-- Two-column comparison separating lent items from borrowed items.
+### Loans
 
-### Due dates (`layout: calendar`)
-- Chronological order highlighting items due soon or overdue.
+- **List (`list`)**: Every loan under way, with filters for what is lent and what is borrowed, and the returned ones folded below.
+- **Lent and borrowed (`split`)**: Two columns: what left the house, and what has to go back.
+- **Due dates (`calendar`)**: The same loans, the most urgent first.
 
-### Mini card (`custom:borrow-mini-card`)
-- Compact 90 px illustrated banner stopping on the ground bar, with a top-right detail button (`mdi:arrow-expand` / `mdi:arrow-collapse`).
+### Loans Mini
+
+- The same header, alone, 90 px high
+- A detail button that unfolds the full card, and folds it back
+
+## Supported integrations
+
+| Integration | What the cards read |
+|---|---|
+| [To-do list](https://www.home-assistant.io/integrations/todo/) (any `todo` entity, such as [Local to-do](https://www.home-assistant.io/integrations/local_todo/)) | The loans marked as returned: an item of the same name, completed |
 
 ## Prerequisites
 
-- Home Assistant `2024.8.0` or newer.
+- Home Assistant 2024.8.0 or newer.
+- Nothing else is required: the loans are written in the options. A to-do list is needed only for the **Return** button.
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
@@ -65,57 +83,93 @@ Or manually:
 
 ### Visual editor
 
-Both `custom:borrow-card` and `custom:borrow-mini-card` include a full visual editor. The `items` list is configured in YAML only.
+Both cards have a visual editor. The options marked **YAML only** below are written in the code editor.
 
-### YAML example
+### Minimal
+
+```yaml
+type: custom:borrow-card
+```
+
+### Full example
 
 ```yaml
 type: custom:borrow-card
 layout: list
+todo_entity: todo.loans
 items:
   - name: Torque wrench
     person: Alex
     direction: lent
     due: "2027-01-10"
+  - name: Camping stove
+    person: Sam
+    direction: borrowed
+    due: "2027-01-05"
 ```
 
-### Options
+### Options reference
 
-| Option | Type | Default | Editor | Description |
-|---|---|---|---|---|
-| `title` | string | Auto | both | Custom header title |
-| `layout` | string | `list` | both | Card layout: `list`, `split` or `calendar` |
-| `illustration` | boolean | `true` | both | Show the 90 px illustrated header |
-| `illustration_theme` | string | `auto` | both | `auto` (follows HA theme), `day` or `night` |
-| `show_returned` | boolean | `true` | both | Show foldable returned items |
-| `zoom` | boolean | `true` | mini | Show the detail button on `custom:borrow-mini-card` |
-| `items` | list | — | YAML only | Loan items (`name`, `person`, `direction`, `due`, `photo`, `returned`) |
+| Option | Card | Default | Description |
+|---|---|---|---|
+| `title` | both | `Loans & Returns` | Title of the card |
+| `layout` | both | `list` | `list`, `split` or `calendar` |
+| `todo_entity` | both | — | The to-do list that keeps what is returned. Without it, no **Return** button |
+| `show_returned` | both | `true` | The returned loans, folded under the list |
+| `items` | both | — | **YAML only.** The loans (see below) |
+| `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
+| `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
+
+### Keys of a loan (`items`)
+
+| Key | Default | Description |
+|---|---|---|
+| `name` | — | Name of the item, also the name of its item in the to-do list |
+| `person` | — | Who has it, or who it belongs to |
+| `direction` | `lent` | `lent` or `borrowed` |
+| `due` | — | Return date, `YYYY-MM-DD` |
+| `photo` | — | Address of a picture, such as `/local/loans/wrench.jpg` |
+| `returned` | `false` | Already returned, whatever the to-do list says |
 
 ## Screenshots
 
+### Loans
+
 | Light | Dark |
 |---|---|
-| <img src="screenshots/list.png" alt="List layout (light)" width="380"> | <img src="screenshots/list-dark.png" alt="List layout (dark)" width="380"> |
-| <img src="screenshots/split.png" alt="Split layout (light)" width="380"> | <img src="screenshots/split-dark.png" alt="Split layout (dark)" width="380"> |
-| <img src="screenshots/calendar.png" alt="Calendar layout (light)" width="380"> | <img src="screenshots/calendar-dark.png" alt="Calendar layout (dark)" width="380"> |
-| <img src="screenshots/mini.png" alt="Mini card (light)" width="380"> | <img src="screenshots/mini-dark.png" alt="Mini card (dark)" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-borrow-card/main/screenshots/list.png" alt="Loans, list, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-borrow-card/main/screenshots/list-dark.png" alt="Loans, list, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-borrow-card/main/screenshots/split.png" alt="Loans, lent and borrowed, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-borrow-card/main/screenshots/split-dark.png" alt="Loans, lent and borrowed, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-borrow-card/main/screenshots/calendar.png" alt="Loans, due dates, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-borrow-card/main/screenshots/calendar-dark.png" alt="Loans, due dates, dark" width="380"> |
+
+### Loans Mini
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-borrow-card/main/screenshots/mini.png" alt="Loans Mini, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-borrow-card/main/screenshots/mini-dark.png" alt="Loans Mini, dark" width="380"> |
 
 ## How it works
 
-Each item tracks direction (`lent` or `borrowed`), borrower/lender name, optional photo and due date, flagging overdue and soon-due items across 3 layouts.
+Dates are counted in calendar days of your own time zone: a loan due today is never late. **Return** adds the item to the to-do list if it is not there, then completes it; reopen it in the list to get the loan back.
+
+The card is redrawn only when something it shows has changed: the other updates of Home Assistant cost nothing, and the page never scrolls by itself.
 
 ## Development
 
 ```bash
-npm install
+npm ci
+npm run build
 npm run check
 npm test
 ```
 
+The screenshots are rendered by the **Screenshots** workflow (`npm run screenshots`): do not commit them by hand.
+
 ### Releasing
 
-1. Update the version in `package.json`, run `npm install` and add `## X.Y.Z - YYYY-MM-DD` to `CHANGELOG.md`.
-2. Merge the bump PR into `main` and run **Release** manually.
+1. Bump `version` in `package.json` and run `npm install` for `package-lock.json`
+2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-borrow-card/blob/main/CHANGELOG.md)
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`)
 
 ## Translations
 
