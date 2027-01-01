@@ -1,0 +1,15 @@
+import { BorrowCard } from "./card.js";
+
+export class BorrowMiniCard extends BorrowCard {
+  mini = true;
+
+  static getConfigElement() {
+    const editor = BorrowCard.getConfigElement();
+    editor.mini = true;
+    return editor;
+  }
+
+  getGridOptions() {
+    return this.open ? { columns: 12, min_columns: 6 } : { columns: 6, min_columns: 6 };
+  }
+}
