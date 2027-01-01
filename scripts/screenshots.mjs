@@ -2,11 +2,30 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright";
 
-const MOCK_ITEMS = [
-  { name: "Torque wrench", person: "Alex", direction: "lent", due: "2027-01-10" },
-  { name: "Camping stove", person: "Sam", direction: "borrowed", due: "2027-01-05" },
-  { name: "Board game", person: "Robin", direction: "lent", due: "2027-01-20" },
-];
+// The example of the README, with the states of its entities.
+const MOCK_CFG = {
+  "todo_entity": "todo.loans",
+  "items": [
+    {
+      "name": "Torque wrench",
+      "person": "Alex",
+      "direction": "lent",
+      "due": "2027-01-10"
+    },
+    {
+      "name": "Camping stove",
+      "person": "Sam",
+      "direction": "borrowed",
+      "due": "2027-01-05"
+    }
+  ]
+};
+const MOCK_STATES = {
+  "todo.loans": {
+    "state": "0",
+    "attributes": {}
+  }
+};
 
 mkdirSync("screenshots", { recursive: true });
 const browser = await chromium.launch({
@@ -30,6 +49,8 @@ try {
     });
   });
 
+  // The captures do not follow the calendar.
+  await page.clock.setFixedTime(new Date("2027-01-02T10:00:00"));
   await page.goto("https://borrow.test/");
   await page.evaluate(() => {
     customElements.define(
@@ -45,23 +66,34 @@ try {
   });
 
   const shots = [
-    ["list", "borrow-card", { layout: "list", items: MOCK_ITEMS }],
-    ["split", "borrow-card", { layout: "split", items: MOCK_ITEMS }],
-    ["calendar", "borrow-card", { layout: "calendar", items: MOCK_ITEMS }],
-    ["mini", "borrow-mini-card", { layout: "list", items: MOCK_ITEMS }],
+    ["list", "borrow-card", { ...MOCK_CFG, layout: "list" }],
+    ["split", "borrow-card", { ...MOCK_CFG, layout: "split" }],
+    ["calendar", "borrow-card", { ...MOCK_CFG, layout: "calendar" }],
+    ["mini", "borrow-mini-card", { ...MOCK_CFG, layout: "list" }],
   ];
 
   for (const [name, tag, config] of shots) {
     for (const dark of [false, true]) {
       await page.evaluate(
-        async ({ tag, config, dark }) => {
+        async ({ tag, config, dark, states }) => {
           document.body.style.setProperty("--bg", dark ? "#11151b" : "#eef1f5");
           document.body.style.setProperty("--card-background-color", dark ? "#1c2128" : "#ffffff");
           document.body.style.setProperty("--primary-text-color", dark ? "#e6ebf2" : "#1c222b");
           document.body.style.setProperty("--secondary-text-color", dark ? "#9aa6b5" : "#5a6577");
           const el = document.createElement(tag);
           el.setConfig(config);
-          el.hass = { language: "en", states: {}, themes: { darkMode: dark } };
+          const hass = {
+            language: "en",
+            states,
+            themes: { darkMode: dark },
+            connection: {
+              subscribeMessage: async (changed) => {
+                changed({ items: [] });
+                return () => {};
+              },
+            },
+          };
+          el.hass = hass;
           document.getElementById("root").replaceChildren(el);
           await new Promise((r) => setTimeout(r, 80));
           const freeze = (root) => {
@@ -73,7 +105,7 @@ try {
           };
           freeze(document);
         },
-        { tag, config, dark },
+        { tag, config, dark, states: MOCK_STATES },
       );
 
       const out = `screenshots/${name}${dark ? "-dark" : ""}.png`;
