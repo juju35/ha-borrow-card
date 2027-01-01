@@ -127,17 +127,16 @@ export class BorrowCard extends CardBase {
     const sub = this._plural(summary.activeCount, "item_one", "item_other");
     const pillTxt = this._t(summary.statusKey);
 
-    const header = `<header class="banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${summary.tone}">
-      ${cfg.illustration ? `${borrowScene({ layout: cfg.layout, night, uid: this._uid })}<div class="scrim"></div>` : ""}
-      <div class="head">
+    const look = `banner${night ? " night" : ""}${cfg.illustration ? "" : " plain"} tone-${summary.tone}`;
+    const art = cfg.illustration ? `${borrowScene({ layout: cfg.layout, night, uid: this._uid })}<div class="scrim"></div>` : "";
+    const head = `<div class="head">
         <div class="badge">${svgPath(BR_ICONS.swap)}</div>
         <div class="titles">
           <div class="trow"><span class="name">${esc(title)}</span><span class="pill"><span class="dot"></span>${esc(pillTxt)}</span></div>
           <div class="sub">${esc(sub)}</div>
         </div>
       </div>
-      ${this.mini && cfg.zoom ? zoomButton(this.open, (k) => this._t(k)) : ""}
-    </header>`;
+      ${this.mini && cfg.zoom ? zoomButton(this.open, (k) => this._t(k)) : ""}`;
 
     let body = "";
     if (!this.mini || this.open) {
@@ -150,6 +149,6 @@ export class BorrowCard extends CardBase {
       body = `<div class="body">${inner}</div>`;
     }
 
-    this._fill(`${dark ? "dark" : ""} tone-${summary.tone}`.trim(), `${header}${body}`);
+    this._fill(`${dark ? "dark" : ""} tone-${summary.tone}`.trim(), { look, art, head, body });
   }
 }
