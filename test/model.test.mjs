@@ -29,3 +29,9 @@ test("normalizeConfig defaults and returned set", () => {
   assert.equal(loans[0].returned, true);
   assert.equal(loanSummary(loans).statusKey, "status_clear");
 });
+
+test("a loan due today is not overdue, the day after it is", () => {
+  const at = (d) => normalizeLoans({ items: [{ name: "Drill", due: "2027-01-10" }, null] }, new Set(), new Date(d).getTime())[0];
+  assert.equal(at("2027-01-10T23:00:00").overdue, false);
+  assert.equal(at("2027-01-11T00:30:00").overdue, true);
+});
