@@ -120,6 +120,7 @@ items:
 | `show_returned` | both | `true` | The returned loans, folded under the list |
 | `items` | both | — | **YAML only.** The loans (see below) |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
 

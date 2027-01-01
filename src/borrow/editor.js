@@ -3,6 +3,7 @@ import { words } from "./base.js";
 const EDITOR_DEFAULTS = {
   layout: "list",
   illustration: true,
+  animations: true,
   illustration_theme: "auto",
   show_returned: true,
   zoom: true,
@@ -53,6 +54,7 @@ export class BorrowCardEditor extends HTMLElement {
       select("layout", ["list", "split", "calendar"], "layout_"),
       { name: "todo_entity", selector: { entity: { domain: "todo" } } },
       { name: "illustration", selector: { boolean: {} } },
+      { name: "animations", selector: { boolean: {} } },
       select("illustration_theme", ["auto", "day", "night"], "theme_"),
       { name: "show_returned", selector: { boolean: {} } },
       ...(this.mini ? [{ name: "zoom", selector: { boolean: {} } }] : []),

@@ -17,6 +17,7 @@ export default {
   zoom_out: "Nazad na sažeti prikaz",
   ed_title: "Naslov",
   ed_layout: "Prikaz",
+  ed_animations: "Animacije",
   ed_illustration: "Prikaži ilustraciju",
   ed_illustration_theme: "Tema ilustracije",
   ed_show_returned: "Prikaži vraćeno",
