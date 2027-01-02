@@ -19,10 +19,18 @@ export function daysUntil(dueDate, nowMs = Date.now()) {
 }
 
 export function normalizeLoans(config = {}, returned = new Set(), nowMs = Date.now()) {
-  return rows(config.items).map((item, idx) => {
+  const items = rows(config.items);
+  const counts = new Map();
+  const seen = new Set();
+  for (const item of items) counts.set(item.name, (counts.get(item.name) ?? 0) + 1);
+  return items.map((item, idx) => {
     const id = item.id || `loan-${idx}`;
     const name = item.name || `Item #${idx + 1}`;
-    const isBack = Boolean(item.returned) || returned.has(id) || returned.has(name);
+    const todoKey = counts.get(name) > 1 ? String(id) : name;
+    // Ticked off by its name before another one took the same: it is the first of them.
+    const first = !seen.has(name);
+    seen.add(name);
+    const isBack = Boolean(item.returned) || returned.has(id) || returned.has(todoKey) || (first && returned.has(name));
     const direction = item.direction === "borrowed" ? "borrowed" : "lent";
     const days = daysUntil(item.due, nowMs);
     const overdue = !isBack && days != null && days < 0;
@@ -31,6 +39,7 @@ export function normalizeLoans(config = {}, returned = new Set(), nowMs = Date.n
     return {
       id,
       name,
+      todoKey,
       person: item.person || "",
       direction,
       due: asDate(item.due),

@@ -1,6 +1,6 @@
 {
   "name": "ha-borrow-card",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Lovelace card for loans in Home Assistant: items lent and borrowed, with a photo, a name and a return reminder",
   "repository": {
     "type": "git",

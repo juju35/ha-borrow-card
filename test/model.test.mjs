@@ -35,3 +35,26 @@ test("a loan due today is not overdue, the day after it is", () => {
   assert.equal(at("2027-01-10T23:00:00").overdue, false);
   assert.equal(at("2027-01-11T00:30:00").overdue, true);
 });
+
+test("matching labels keep separate to-do entries", () => {
+  const rows = ["a", "b"].map((key) => ({ id: key, name: "Same" }));
+  const done = new Set(["a"]);
+  const result = normalizeLoans({ items: rows }, done);
+  assert.deepEqual(result.map((row) => row.todoKey), ["a", "b"]);
+  assert.deepEqual(result.map((row) => row.returned), [true, false]);
+});
+
+test("an unavailable to-do list cannot receive a completion", () => {
+  const card = Object.create(mod.BorrowCard.prototype);
+  card._config = { todo_entity: "todo.home" };
+  const list = { state: "unavailable" };
+  card._hass = { states: { "todo.home": list } };
+  assert.equal(card._canTick, false);
+  list.state = "0";
+  assert.equal(card._canTick, true);
+});
+
+test("what was ticked off by a name now shared stays so for the first one", () => {
+  const rows = ["a", "b"].map((key) => ({ id: key, name: "Same" }));
+  assert.deepEqual(normalizeLoans({ items: rows }, new Set(["Same"])).map((row) => row.returned), [true, false]);
+});

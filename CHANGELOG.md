@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 - 2027-01-02
+
+### Fixes
+- Two loans of the same name are returned one by one. Give each its own `id`
+- No button while the to-do list does not answer, and removing the list clears what it had returned
+
 ## 1.1.0 - 2027-01-01
 
 ### Features

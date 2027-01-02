@@ -116,7 +116,7 @@ items:
 |---|---|---|---|
 | `title` | both | `Loans & Returns` | Title of the card |
 | `layout` | both | `list` | `list`, `split` or `calendar` |
-| `todo_entity` | both | — | The to-do list that keeps what is returned. Without it, no **Return** button |
+| `todo_entity` | both | — | The to-do list that keeps what is returned. Without it, no **Return** button. For duplicate labels, assign a unique `id` to each entry. The card uses it as the to-do item name. Without one, the key depends on the entry’s position. |
 | `show_returned` | both | `true` | The returned loans, folded under the list |
 | `items` | both | — | **YAML only.** The loans (see below) |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
