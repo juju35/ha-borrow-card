@@ -79,7 +79,7 @@ export class BorrowCard extends CardBase {
         <div class="tile-top"><span class="tile-name">${esc(l.name)}</span><span class="sbadge">${esc(dueTxt)}</span></div>
         <div class="tile-sub">${esc(this._t(l.direction))}${l.person ? ` · ${esc(l.person)}` : ""}</div>
       </div>
-      ${!l.returned && this._canTick ? `<button type="button" data-done="${esc(l.name)}">${esc(this._t("mark_returned"))}</button>` : ""}
+      ${!l.returned && this._canTick ? `<button type="button" data-done="${esc(l.todoKey)}">${esc(this._t("mark_returned"))}</button>` : ""}
     </div>`;
   }
 

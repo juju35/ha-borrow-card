@@ -35,3 +35,11 @@ test("a loan due today is not overdue, the day after it is", () => {
   assert.equal(at("2027-01-10T23:00:00").overdue, false);
   assert.equal(at("2027-01-11T00:30:00").overdue, true);
 });
+
+test("matching labels keep separate to-do entries", () => {
+  const rows = ["a", "b"].map((key) => ({ id: key, name: "Same" }));
+  const done = new Set(["a"]);
+  const result = normalizeLoans({ items: rows }, done);
+  assert.deepEqual(result.map((row) => row.todoKey), ["a", "b"]);
+  assert.deepEqual(result.map((row) => row.returned), [true, false]);
+});
