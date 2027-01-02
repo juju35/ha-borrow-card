@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1 - 2027-01-02
 
 ### Fixes
 - Two loans of the same name are returned one by one. Give each its own `id`
