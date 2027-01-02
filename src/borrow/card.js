@@ -46,7 +46,8 @@ export class BorrowCard extends CardBase {
 
   // Without a to-do list to keep it, nothing can be ticked off.
   get _canTick() {
-    return Boolean(this._hass?.states?.[this._config.todo_entity]);
+    const list = this._hass?.states?.[this._config.todo_entity];
+    return Boolean(list && !["unknown", "unavailable"].includes(list.state));
   }
 
   _act(target) {
@@ -57,7 +58,7 @@ export class BorrowCard extends CardBase {
       return;
     }
     const name = target.closest("[data-done]")?.dataset.done;
-    if (name) this._done.complete(this._hass, this._config.todo_entity, name);
+    if (name && this._canTick) this._done.complete(this._hass, this._config.todo_entity, name);
   }
 
   getCardSize() {
